@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACSC Essential Eight Interactive Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Simple transition for smooth content display */
+        #content-display {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .card-active {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            border-color: #3b82f6; /* blue-500 */
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8">
+        <!-- Header Section -->
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900">The ACSC's Essential Eight</h1>
+            <p class="mt-2 text-base sm:text-lg text-gray-600 max-w-3xl mx-auto">An interactive guide to the Australian Cyber Security Centre's baseline strategies to mitigate cyber incidents.</p>
+        </header>
+
+        <!-- Main Grid for Essential 8 Selection -->
+        <div id="essential-8-grid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+
+        <!-- Content Display Section -->
+        <div id="content-container" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-gray-200 min-h-[300px]">
+            <div id="content-display">
+                <!-- Initial instruction message -->
+                <div class="text-center py-10">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <h3 class="mt-2 text-lg font-medium text-gray-900">Select a Strategy</h3>
+                    <p class="mt-1 text-sm text-gray-500">Click on one of the cards above to learn more.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-12">
+            <p class="text-sm text-gray-500">This tool is for educational purposes and provides a simplified overview of the Essential Eight. For official guidance, always refer to the <a href="https://www.cyber.gov.au/acsc/view-all-content/essential-eight" target="_blank" class="text-blue-600 hover:underline">official ACSC website</a>.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Data for the Essential Eight strategies
+        const essential8Data = [
+            {
+                id: 'app-control',
+                title: 'Application Control',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+                description: 'Prevents the execution of unapproved or malicious programs, including executables, scripts, installers, and drivers.',
+                why: 'If malicious software is unable to run, it cannot damage your system or steal your data. This is one of the most effective ways to stop malware and ransomware.',
+                example: "Think of your computer as a VIP club with a strict bouncer. Application control is that bouncer, holding a guest list of approved software. If a program isn't on the list, it's denied entry and can't run.",
+                maturity: [
+                    { level: 1, text: 'A basic list of approved applications is defined and enforced. All unapproved applications are blocked.' },
+                    { level: 2, text: 'Execution of all executables, scripts, and installers is prevented in user profiles and temporary folders. Blocked activity is logged.' },
+                    { level: 3, text: 'Microsoft’s latest recommended block rules are implemented. Application control rules are validated on internet-connected and critical systems.' }
+                ]
+            },
+            {
+                id: 'patch-apps',
+                title: 'Patch Applications',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+                description: 'Keep your software up-to-date by applying security patches to applications like web browsers, PDF viewers, and office suites.',
+                why: 'Hackers exploit known security holes (vulnerabilities) in outdated software to gain access to systems. Patching closes these holes.',
+                example: "An unpatched application is like having a broken window lock on your house. A patch is the repair kit that fixes the lock, preventing burglars (hackers) from easily getting inside.",
+                maturity: [
+                    { level: 1, text: 'Patches for vulnerabilities in internet-facing services are applied within one month of release (or two weeks if an exploit exists).' },
+                    { level: 2, text: 'Patches are applied within two weeks (or 48 hours for critical vulnerabilities). An automated patch management system is used.' },
+                    { level: 3, text: 'Vulnerability scanners are used to identify missing patches on all systems within 48 hours of a vulnerability being rated as critical.' }
+                ]
+            },
+            {
+                id: 'macros',
+                title: 'Configure Macros',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>`,
+                description: 'Block or restrict Microsoft Office macros from the internet and only allow vetted macros from trusted locations.',
+                why: 'Macros are a series of commands that can be automated. Attackers embed malicious macros in Office files (e.g., Word, Excel) to run malware when a user opens the file.',
+                example: "A malicious macro is like a hidden instruction inside a document that says, 'When opened, download and run a virus.' Blocking macros is like refusing to follow any hidden instructions from documents you receive from strangers.",
+                maturity: [
+                    { level: 1, text: 'Macros in files originating from the internet are blocked.' },
+                    { level: 2, text: 'Macros are disabled for all users who do not have a demonstrated business need. Allowed macros are digitally signed by a trusted source.' },
+                    { level: 3, text: 'Only specific, vetted macros are allowed to run from within a dedicated, trusted location. Users cannot change macro settings.' }
+                ]
+            },
+            {
+                id: 'app-hardening',
+                title: 'Application Hardening',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>`,
+                description: 'Configure applications to disable or remove unnecessary and potentially risky features, such as disabling Flash, ads, and Java in web browsers.',
+                why: 'Every feature in a program is a potential entry point for an attacker. By turning off features you don\'t need, you reduce the "attack surface" of your applications.',
+                example: "Think of your web browser as a multi-tool. It has lots of attachments you never use, some of which are old and rusty (insecure). Hardening is the process of removing those risky, unused attachments, making the tool safer and more streamlined.",
+                maturity: [
+                    { level: 1, text: 'Flash content is blocked in web browsers. A web browser is configured to block or filter web advertisements.' },
+                    { level: 2, text: 'Java is disabled in web browsers. Unnecessary browser extensions and plugins are disabled or uninstalled.' },
+                    { level: 3, text: 'PowerShell and .NET Framework are configured to a constrained language mode. Risky features in PDF software are blocked.' }
+                ]
+            },
+            {
+                id: 'admin-privileges',
+                title: 'Restrict Admin Privileges',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>`,
+                description: 'Limit powerful administrator privileges to only those who need them. Use separate, unprivileged accounts for daily tasks.',
+                why: 'If an attacker compromises a standard user account, their access is limited. If they compromise an admin account, they have full control over the system or network.',
+                example: "In an office, not every employee has the master key to the server room. This is the same principle. A regular user has an account to do their job (like a key to the front door), while an IT admin has a separate, powerful account used only for specific tasks (the server room key).",
+                maturity: [
+                    { level: 1, text: 'Admin privileges are validated when first granted and at least annually. Admins use separate, unprivileged accounts for non-admin tasks.' },
+                    { level: 2, text: 'Privileged access is granted on a "just-in-time" basis, meaning it is only provided for the duration of the specific task.' },
+                    { level: 3, text: 'A full Privileged Access Management (PAM) solution is used. All privileged access or actions are logged and approved through the PAM.' }
+                ]
+            },
+            {
+                id: 'patch-os',
+                title: 'Patch Operating Systems',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>`,
+                description: 'Apply security patches to operating systems (e.g., Windows, macOS, Linux) to fix known vulnerabilities.',
+                why: 'The operating system is the foundation of your computer. Vulnerabilities at this level can be catastrophic, allowing attackers to take complete control.',
+                example: "If patching applications is like fixing the windows and doors of your house, patching the operating system is like ensuring the foundation is solid and free of cracks. A flaw in the foundation compromises the entire structure.",
+                maturity: [
+                    { level: 1, text: 'Patches for vulnerabilities in internet-facing services are applied within one month of release (or two weeks if an exploit exists).' },
+                    { level: 2, text: 'Patches are applied within two weeks (or 48 hours for critical vulnerabilities). An automated patch management system is used.' },
+                    { level: 3, text: 'Vulnerability scanners are used to identify missing patches on all systems within 48 hours of a vulnerability being rated as critical.' }
+                ]
+            },
+            {
+                id: 'mfa',
+                title: 'Multi-Factor Authentication',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.789-2.756 9.356m-4.034-9.356a3.976 3.976 0 016.363-3.04M12 11V7a4 4 0 00-8 0v4m8 0a4 4 0 01-8 0" /></svg>`,
+                description: 'Use at least two different factors to verify a user\'s identity, such as a password plus a code from a mobile app.',
+                why: 'A stolen password is not enough for an attacker to gain access. They also need the second factor (e.g., your phone), which is much harder to obtain.',
+                example: "It's like using your bank card at an ATM. You need both the card (something you have) and your PIN (something you know). MFA applies this same logic to your online accounts, requiring your password and a temporary code from your phone.",
+                maturity: [
+                    { level: 1, text: 'MFA is used for all privileged users and any remote access to the network.' },
+                    { level: 2, text: 'MFA is used for all users when accessing important data repositories (e.g., cloud storage, sensitive databases).' },
+                    { level: 3, text: 'Phishing-resistant MFA (e.g., a physical security key like a YubiKey) is used for all privileged access and remote access.' }
+                ]
+            },
+            {
+                id: 'backups',
+                title: 'Regular Backups',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h4a2 2 0 002-2V7a2 2 0 00-2-2h-4a2 2 0 00-2 2z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" /></svg>`,
+                description: 'Make regular copies of important data, software, and configuration settings, and store them securely.',
+                why: 'Backups are your safety net. If your data is lost, deleted, or encrypted by ransomware, you can restore it and resume operations with minimal disruption.',
+                example: "A backup is like having a spare key to your house hidden in a secure location. If you lose your main key, you're not locked out forever. In a ransomware attack, it's like having photos of all your valuables before a burglary—you can replace them because you have a record.",
+                maturity: [
+                    { level: 1, text: 'Backups of important data are performed at least daily. At least one backup is stored offline or disconnected. Partial restoration is tested at least annually.' },
+                    { level: 2, text: 'Backups are performed at least weekly for all systems. Partial restoration is tested at least every six months.' },
+                    { level: 3, text: 'All backups have at least three copies, with one offline and one off-site. Full restoration is tested at least annually.' }
+                ]
+            },
+        ];
+
+        const grid = document.getElementById('essential-8-grid');
+        const contentDisplay = document.getElementById('content-display');
+        const contentContainer = document.getElementById('content-container');
+
+        // Function to create a strategy card
+        function createCard(strategy) {
+            const card = document.createElement('div');
+            card.className = 'card bg-white p-4 rounded-xl shadow-md hover:shadow-xl hover:border-blue-500 border-2 border-transparent cursor-pointer transition-all duration-300 flex flex-col items-center text-center';
+            card.dataset.id = strategy.id;
+            
+            const iconColor = 'text-blue-600';
+            
+            card.innerHTML = `
+                <div class="mb-3 ${iconColor}">${strategy.icon}</div>
+                <h3 class="font-semibold text-gray-800">${strategy.title}</h3>
+            `;
+            
+            card.addEventListener('click', () => {
+                displayStrategy(strategy);
+                // Handle active card styling
+                document.querySelectorAll('.card').forEach(c => c.classList.remove('card-active'));
+                card.classList.add('card-active');
+            });
+            
+            return card;
+        }
+
+        // Function to display the selected strategy's details
+        function displayStrategy(strategy) {
+            contentDisplay.style.opacity = 0;
+
+            setTimeout(() => {
+                contentDisplay.innerHTML = `
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">${strategy.title}</h2>
+                    <p class="text-gray-600 mb-6">${strategy.description}</p>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <h4 class="font-semibold text-lg text-blue-800 mb-2">Why It Matters</h4>
+                            <p class="text-sm text-blue-700">${strategy.why}</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                            <h4 class="font-semibold text-lg text-green-800 mb-2">Real-World Example</h4>
+                            <p class="text-sm text-green-700">${strategy.example}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold text-xl text-gray-800 mb-4">Maturity Levels Explained</h4>
+                        <div class="space-y-4">
+                            ${strategy.maturity.map(m => `
+                                <div class="flex items-start">
+                                    <div class="flex-shrink-0 h-6 w-6 rounded-full bg-gray-700 text-white flex items-center justify-center font-bold text-xs">
+                                        ${m.level}
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="font-medium text-gray-800">Maturity Level ${m.level}</p>
+                                        <p class="text-gray-600 text-sm">${m.text}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                contentDisplay.style.opacity = 1;
+            }, 300); // Match timeout with CSS transition
+        }
+
+        // Initialize the grid with cards
+        essential8Data.forEach(strategy => {
+            const card = createCard(strategy);
+            grid.appendChild(card);
+        });
+
+    </script>
+</body>
+</html>
